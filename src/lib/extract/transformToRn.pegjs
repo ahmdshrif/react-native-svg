@@ -26,6 +26,10 @@ matrix "matrix"
   = _ "matrix(" _ a:NUM spaceOrComma b:NUM spaceOrComma c:NUM spaceOrComma d:NUM spaceOrComma e:NUM spaceOrComma f:NUM spaceOrComma g:NUM spaceOrComma h:NUM spaceOrComma i:NUM _ ")" _ {
     return { matrix: [a, b, c, d, e, f, g, h, i]};
   }
+  / _ "matrix(" _ a:NUM spaceOrComma b:NUM spaceOrComma c:NUM spaceOrComma d:NUM spaceOrComma e:NUM spaceOrComma f:NUM _ ")" _ {
+    // SVG matrix(a b c d e f) as the 4x4 matrix used by React Native
+    return { matrix: [a, b, 0, 0, c, d, 0, 0, 0, 0, 1, 0, e, f, 0, 1]};
+  }
 
 translate "translate"
   = _ "translate(" _ x:NUM spaceOrComma y:NUM? _ ")" _ {
